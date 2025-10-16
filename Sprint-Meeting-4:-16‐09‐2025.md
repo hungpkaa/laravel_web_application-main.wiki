@@ -35,7 +35,76 @@ created_at (TIMESTAMP)
 
 updated_at (TIMESTAMP)
 
-Code:
+
+### 📋 2. Bảng projects
+id (BIGINT, PK, AUTO_INCREMENT)
+
+name (VARCHAR(255))
+
+description (LONGTEXT, nullable)
+
+due_date (TIMESTAMP, nullable)
+
+status (VARCHAR(255))
+
+image_path (VARCHAR(255), nullable)
+
+created_by (BIGINT, FK → users.id)
+
+updated_by (BIGINT, FK → users.id)
+
+created_at (TIMESTAMP)
+
+updated_at (TIMESTAMP)
+
+
+
+### 📋 3. Bảng tasks
+id (BIGINT, PK, AUTO_INCREMENT)
+
+name (VARCHAR(255))
+
+description (LONGTEXT, nullable)
+
+image_path (VARCHAR(255), nullable)
+
+status (VARCHAR(255))
+
+priority (VARCHAR(255))
+
+due_date (VARCHAR(255), nullable)
+
+assigned_user_id (BIGINT, FK → users.id)
+
+created_by (BIGINT, FK → users.id)
+
+updated_by (BIGINT, FK → users.id)
+
+project_id (BIGINT, FK → projects.id)
+
+created_at (TIMESTAMP)
+
+updated_at (TIMESTAMP)
+
+
+# User Story 9: Migration
+---
+## Migration là gì?
+Trong Laravel Framework, Migration là một cơ chế cho phép định nghĩa, quản lý và thay đổi cấu trúc cơ sở dữ liệu (Database Schema) bằng mã nguồn PHP thay vì phải viết các câu lệnh SQL thủ công.
+
+Migration thường được ví như “Version Control cho cơ sở dữ liệu” (giống như Git đối với source code), giúp lập trình viên theo dõi, quản lý, và chia sẻ các thay đổi trong cơ sở dữ liệu một cách dễ dàng, đồng bộ và an toàn.
+##Lệnh Migration thường dùng:
+php artisan make:migration create_users_table → tạo file migration mới.
+
+php artisan migrate → chạy tất cả các migration chưa thực hiện.
+
+php artisan migrate:rollback → quay lại migration gần nhất.
+
+php artisan migrate:fresh → xóa toàn bộ DB và migrate lại từ đầu.
+
+php artisan migrate:status → xem
+## Code
+1. Migration users table:
 ```
 <?php
 
@@ -64,29 +133,7 @@ return new class extends Migration
     }
 };
 ```
-### 📋 2. Bảng projects
-id (BIGINT, PK, AUTO_INCREMENT)
-
-name (VARCHAR(255))
-
-description (LONGTEXT, nullable)
-
-due_date (TIMESTAMP, nullable)
-
-status (VARCHAR(255))
-
-image_path (VARCHAR(255), nullable)
-
-created_by (BIGINT, FK → users.id)
-
-updated_by (BIGINT, FK → users.id)
-
-created_at (TIMESTAMP)
-
-updated_at (TIMESTAMP)
-
-
-Code:
+2. Migration projects table:
 ```
 <?php
 
@@ -117,35 +164,7 @@ return new class extends Migration
     }
 };
 ```
-### 📋 3. Bảng tasks
-id (BIGINT, PK, AUTO_INCREMENT)
-
-name (VARCHAR(255))
-
-description (LONGTEXT, nullable)
-
-image_path (VARCHAR(255), nullable)
-
-status (VARCHAR(255))
-
-priority (VARCHAR(255))
-
-due_date (VARCHAR(255), nullable)
-
-assigned_user_id (BIGINT, FK → users.id)
-
-created_by (BIGINT, FK → users.id)
-
-updated_by (BIGINT, FK → users.id)
-
-project_id (BIGINT, FK → projects.id)
-
-created_at (TIMESTAMP)
-
-updated_at (TIMESTAMP)
-
-
-Code:
+3. Migration tasks table:
 ```
 <?php
 
@@ -179,3 +198,30 @@ return new class extends Migration
     }
 };
 ```
+---
+# User Story 10: Eloquent ORM
+---
+## Eloquent ORM là gì?
+Eloquent ORM là hệ thống Object Relational Mapping (ORM) tích hợp trong Laravel, cung cấp một lớp Active Record để làm việc với cơ sở dữ liệu.
+
+Mỗi model Eloquent đại diện cho một bảng trong cơ sở dữ liệu, còn mỗi instance (đối tượng) của model tương ứng với một dòng (record) trong bảng.
+
+Nhờ Eloquent, lập trình viên có thể:
+
+Truy vấn dữ liệu (SELECT, INSERT, UPDATE, DELETE) thông qua cú pháp hướng đối tượng trong PHP.
+
+Quản lý và ánh xạ quan hệ giữa các bảng (one-to-one, one-to-many, many-to-many, …) dễ dàng.
+
+Tận dụng cú pháp expressive, fluent (mạch lạc, dễ đọc) thay vì phải viết SQL thủ công.
+##  Đặc điểm chính
+Mapping bảng ↔ model: mỗi model ánh xạ tới một bảng.
+
+Active Record pattern: mỗi đối tượng model tương ứng với một bản ghi.
+
+Quan hệ rõ ràng: hỗ trợ hasOne, hasMany, belongsTo, belongsToMany.
+
+Truy vấn mạch lạc: sử dụng các phương thức thay cho câu lệnh SQL.
+
+Hỗ trợ Mutators & Accessors: xử lý dữ liệu trước khi lưu hoặc trả về.
+
+Tích hợp với Migration, Seeder, Factory: dễ dàng xây dựng database hoàn chỉnh.
