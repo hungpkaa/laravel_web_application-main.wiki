@@ -14,7 +14,7 @@
   - Match expression
 - **Laravel** là framework PHP hiện đại, dựa trên đặc tính của PHP và mô hình **MVC**.
 
----
+
 
 ### 1.2 Cú pháp PHP
 
