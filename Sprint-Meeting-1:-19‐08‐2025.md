@@ -22,7 +22,7 @@
 ```php
 <?php ... ?>     // Thẻ đầy đủ (khuyến nghị)
 <?= $var ?>       // Short echo, tương đương <?php echo $var ?>
-<? ... ?>         // Không nên dùng (có thể bị tắt trong cấu hình)
+<? ... ?>         // Không nên dùng (có thể bị tắt trong cấu hình)---
 
 #### 🔹 Biến và kiểu cơ bản
 Biến bắt đầu bằng dấu $, phân biệt hoa thường: $name ≠ $Name.
@@ -40,3 +40,5 @@ echo 'Tên: ' . $name . ', tuổi: ' . $age; // nối chuỗi
 
 var_dump($items);
 print_r($items);
+
+
