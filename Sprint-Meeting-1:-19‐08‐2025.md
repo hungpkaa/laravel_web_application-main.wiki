@@ -24,7 +24,7 @@
 <?= $var ?>       // Short echo, tương đương <?php echo $var ?>
 <? ... ?>         // Không nên dùng (có thể bị tắt trong cấu hình)
 ---
-## 🔹 Biến và kiểu cơ bản
+#### 🔹 Biến và kiểu cơ bản
 ```php
 <?php
 $age = 25;                  // int
