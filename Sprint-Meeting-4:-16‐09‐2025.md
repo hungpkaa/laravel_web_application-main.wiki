@@ -20,12 +20,19 @@ Sử dụng created_at và updated_at làm timestamp mặc định của Laravel
 ## Các bảng chính
 ### 1. Users
 id (BIGINT, PK, AUTO_INCREMENT)
+
 name (VARCHAR(255))
+
 email (VARCHAR(255), unique)
+
 email_verified_at (TIMESTAMP, nullable)
+
 password (VARCHAR(255), hashed)
+
 remember_token (VARCHAR(100), nullable)
+
 created_at (TIMESTAMP)
+
 updated_at (TIMESTAMP)
 
 Code:
@@ -59,15 +66,25 @@ return new class extends Migration
 ```
 ### 📋 2. Bảng projects
 id (BIGINT, PK, AUTO_INCREMENT)
+
 name (VARCHAR(255))
+
 description (LONGTEXT, nullable)
+
 due_date (TIMESTAMP, nullable)
+
 status (VARCHAR(255))
+
 image_path (VARCHAR(255), nullable)
+
 created_by (BIGINT, FK → users.id)
+
 updated_by (BIGINT, FK → users.id)
+
 created_at (TIMESTAMP)
+
 updated_at (TIMESTAMP)
+
 
 Code:
 ```
@@ -102,17 +119,29 @@ return new class extends Migration
 ```
 ### 📋 3. Bảng tasks
 id (BIGINT, PK, AUTO_INCREMENT)
+
 name (VARCHAR(255))
+
 description (LONGTEXT, nullable)
+
 image_path (VARCHAR(255), nullable)
+
 status (VARCHAR(255))
+
 priority (VARCHAR(255))
+
 due_date (VARCHAR(255), nullable)
+
 assigned_user_id (BIGINT, FK → users.id)
+
 created_by (BIGINT, FK → users.id)
+
 updated_by (BIGINT, FK → users.id)
+
 project_id (BIGINT, FK → projects.id)
+
 created_at (TIMESTAMP)
+
 updated_at (TIMESTAMP)
 
 
