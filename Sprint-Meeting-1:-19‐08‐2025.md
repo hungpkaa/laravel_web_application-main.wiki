@@ -226,6 +226,190 @@ Backend cho ứng dụng web.
 Tạo API cho SPA/mobile.
 Xử lý tác vụ nền (queues), gửi email, upload file.
 
+---#User story 2:
+### 1. Chường trình demo:
+Tạo file test.php trong thư mục dự án example-app, tạo các hàm, cấu trúc điều khiển, cú pháp... và chạy file test.php
+```
+cd example-app
+echo ^<?php > test.php
+php test.php
+```
+```
+<?php
+
+
+declare(strict_types=1);
+
+// -------------------------
+// 1.2 CÚ PHÁP CƠ BẢN
+// -------------------------
+$name = 'An';           // string
+$age  = 25;             // int
+$isActive = true;       // bool
+$items = ['apple', 'banana']; // array
+
+$interpolated = "Tên: $name, tuổi: $age";       // Nội suy chuỗi
+$concatenated  = 'Tên: ' . $name . ', tuổi: ' . $age; // Nối chuỗi
+
+$heredoc = <<<EOT
+Ví dụ Heredoc
+Tên ở trên: $name
+EOT;
+
+$nowdoc = <<<'EOT'
+Ví dụ Nowdoc
+Biến không nội suy: $name
+EOT;
+
+// -------------------------
+// 1.3 CẤU TRÚC ĐIỀU KHIỂN
+// -------------------------
+function classifyAge(int $age): string
+{
+    if ($age >= 18) return 'Người lớn';
+    if ($age >= 13) return 'Thiếu niên';
+    return 'Trẻ em';
+}
+
+function demoConditionals(int $age, ?string $user): array
+{
+    $category = classifyAge($age);
+    $status   = ($age >= 18) ? 'adult' : 'minor';       // Ternary
+    $username = $user ?? 'guest';                       // Null coalescing
+    $matchResult = match ($status) {                    // match expression (PHP 8+)
+        'adult' => 'Đủ 18+',
+        'minor' => 'Chưa đủ 18',
+        default => 'Không rõ'
+    };
+    return compact('category', 'status', 'username', 'matchResult');
+}
+
+function demoLoops(int $n): array
+{
+    $for = [];
+    for ($i = 0; $i < $n; $i++) {
+        $for[] = $i;
+    }
+
+    $while = [];
+    $i = 0;
+    while ($i < $n) {
+        $while[] = $i++;
+    }
+
+    $doWhile = [];
+    $j = 0;
+    do {
+        $doWhile[] = $j;
+        $j++;
+    } while ($j < $n && $j < 1); // đảm bảo chạy ít nhất 1 lần
+
+    $fruits = ['apple', 'banana'];
+    $foreachOut = [];
+    foreach ($fruits as $index => $fruit) {
+        $foreachOut[] = "$index-$fruit";
+    }
+
+    return compact('for', 'while', 'doWhile', 'foreachOut');
+}
+
+// -------------------------
+// 1.4 HÀM
+// -------------------------
+function sum(int $a, int $b = 0): int
+{
+    return $a + $b;
+}
+function maybeString(?string $s): ?string
+{
+    return $s;
+}
+function addAll(int ...$numbers): int
+{
+    return array_sum($numbers);
+}
+
+$mul = function (int $a, int $b): int {
+    return $a * $b;
+};           // Anonymous function
+$sumArrow = fn(int $a, int $b): int => $a + $b;                      // Arrow function
+
+// -------------------------
+// ĐỌC THAM SỐ DÒNG LỆNH
+// -------------------------
+$opts = getopt('', [
+    'age::',
+    'role::',
+    'name::',
+    'a::',
+    'b::',
+    'optional::',
+    'numbers::'
+]);
+
+// Ghi đè giá trị mặc định nếu người dùng truyền
+if (isset($opts['name'])) $name = (string)$opts['name'];
+if (isset($opts['age']))  $age  = (int)$opts['age'];
+
+$a = isset($opts['a']) ? (int)$opts['a'] : 2;
+$b = isset($opts['b']) ? (int)$opts['b'] : 3;
+$optional = $opts['optional'] ?? null; // nullable
+$numbersInput = $opts['numbers'] ?? null;
+$numbers = [1, 2, 3];
+if ($numbersInput) {
+    $numbers = array_values(array_filter(array_map('intval', explode(',', $numbersInput)), fn($v) => $v !== 0 || $v === 0));
+}
+
+// Chạy các phần demo
+$conds = demoConditionals($age, $opts['name'] ?? null);
+$loop  = demoLoops(5);
+$sumVal = sum($a, $b);
+$mulVal = $mul($a, $b);
+$sumArrowVal = $sumArrow($a, $b);
+$maybeVal = maybeString($optional !== '' ? $optional : null);
+$variadic = addAll(...array_merge($numbers, [$a]));
+
+// -------------------------
+// IN KẾT QUẢ
+// -------------------------
+function title(string $t)
+{
+    echo "\n==== $t ====\n";
+}
+
+title('1.2 CÚ PHÁP');
+echo "$interpolated\n$concatenated\n";
+echo "Heredoc:\n$heredoc\n";
+echo "Nowdoc:\n$nowdoc\n";
+
+// var_dump ví dụ
+ob_start();
+var_dump($items);
+$dumpItems = trim(ob_get_clean());
+echo "Array items var_dump:\n$dumpItems\n";
+
+// Control structures
+title('1.3 CẤU TRÚC ĐIỀU KHIỂN');
+echo "Tuổi: $age => {$conds['category']} (status={$conds['status']}, match={$conds['matchResult']}, user={$conds['username']})\n";
+echo 'for:      ' . implode(',', $loop['for']) . "\n";
+echo 'while:    ' . implode(',', $loop['while']) . "\n";
+echo 'do-while: ' . implode(',', $loop['doWhile']) . "\n";
+echo 'foreach:  ' . implode(' | ', $loop['foreachOut']) . "\n";
+
+// Functions
+title('1.4 HÀM');
+echo "sum($a,$b) = $sumVal\n";
+echo "mul($a,$b) = $mulVal\n";
+echo "arrow sum($a,$b) = $sumArrowVal\n";
+echo 'maybeString(optional) = ' . ($maybeVal === null ? 'NULL' : $maybeVal) . "\n";
+echo 'addAll(numbers..., a) = ' . $variadic . "\n";
+
+```
+### 2. Kết quả chạy chương trình:
+Kết quả chạy file test.php
+
+![alt](https://private-user-images.githubusercontent.com/126968392/494883688-dfafd42c-70d0-433d-8807-cfa84f5aa640.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjA2NDYyMjEsIm5iZiI6MTc2MDY0NTkyMSwicGF0aCI6Ii8xMjY5NjgzOTIvNDk0ODgzNjg4LWRmYWZkNDJjLTcwZDAtNDMzZC04ODA3LWNmYTg0ZjVhYTY0MC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMDE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTAxNlQyMDE4NDFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03Zjg1OTcyYjE4YTlkZWU1MDg5NGZlOTNkYWU4MTZiMDMxN2IyYzZhYWYxNDhiODgyMjY2MGE1ZGNmN2M3YjE5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.WogISsT0i2YPBvgXFqvtinB4ThBlpy16_iazdKDKEno)
+
 
 
 
