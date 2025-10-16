@@ -1,1 +1,98 @@
-.
+# User story 5: Route
+---
+## Route là gì ?
+
+Route (định tuyến) là bảng hướng dẫn: mỗi (URL + HTTP METHOD) sẽ được chuyển tới đúng nơi xử lý. Bạn có thể hình dung nó giống quầy lễ tân trong một tòa nhà – nhận yêu cầu và chỉ bạn tới đúng phòng (controller). Nói ngắn gọn: (URL + METHOD) → (Controller / Closure).
+
+Ví dụ đơn giản:
+
+```
+Route::get('/hello', function() { return 'Xin chào'; });
+```
+## Các điểm chính
+HTTP method: get (lấy dữ liệu), post (gửi form/tạo), put/patch (cập nhật), delete (xóa).
+Tham số động: {id} trong URL tự map vào tham số hàm.
+Named route: Gắn “nhãn” giúp gọi bằng route() thay vì viết chuỗi URL → dễ bảo trì.
+Middleware: Lớp lọc/bảo vệ chạy trước (auth, throttle...).
+Gom nhóm: prefix, name, middleware giúp tránh lặp khi có nhiều route cùng ngữ cảnh.
+## Code
+```
+Route::redirect('/', '/dashboard');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    Route::resource('project', ProjectController::class);
+    Route::get('/task/my-tasks', [TaskController::class, 'myTasks'])
+        ->name('task.myTasks');
+    Route::resource('task', TaskController::class);
+    Route::resource('user', UserController::class);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__ . '/auth.php';
+```
+### Demo
+![alt](url)
+---
+# User story 6: Controller
+---
+## Controller là gì?
+Controller là người điều phối: nhận request (từ route), gọi Model / Service để xử lý nghiệp vụ, sau đó trả về phản hồi (View / JSON / redirect). Mục tiêu: giữ route gọn, gom logic theo chủ đề và tạo điểm mở rộng sạch sẽ.
+Ví dụ :
+
+```
+class ProductController extends Controller {
+    public function index() { return view('products.index'); }
+    public function show($id) { return Product::findOrFail($id); }
+}
+```
+Khai báo route:
+```
+Route::get('/products', [ProductController::class,'index']);
+Route::get('/products/{id}', [ProductController::class,'show']);
+```
+## Các điểm chính
+Gom nhóm logic theo resource (UserController, ProjectController..).
+Route chỉ điều hướng – không viết query/HTML tại route.
+Dependency Injection: Laravel tự cung cấp Request, service custom vào tham số hàm.
+Middleware cấp controller: đặt trong __construct() để áp dụng chung.
+Giữ mỗi action làm một việc rõ ràng (dễ test / đọc).
+---
+# User story 7: View
+## View là gì?
+View là tầng trình bày: nhận dữ liệu đã chuẩn hóa từ controller rồi tạo HTML cho trình duyệt. View không nên tự truy vấn DB hay chứa nghiệp vụ phức tạp – điều đó giúp thay đổi giao diện mà không ảnh hưởng logic.
+
+Ví dụ :
+```
+<!-- resources/views/products/index.blade.php -->
+<h1>Danh sách sản phẩm</h1>
+<ul>
+    @foreach($products as $p)
+        <li>{{ $p->name }} - {{ number_format($p->price) }} VND</li>
+    @endforeach
+</ul>
+```
+Controller cung cấp dữ liệu:
+
+```
+public function index() {
+    $products = Product::all();
+    return view('products.index', compact('products'));
+}
+```
+## Các điểm chính
+Layout tái sử dụng: @extends() + @section().
+Escape mặc định: {{ }} an toàn XSS; {!! !!} chỉ khi tin tưởng nguồn.
+Tái sử dụng: @include, components cho các khối lặp.
+Phân trang: {{ $list->links() }} tạo sẵn HTML.
+Giảm logic: Chuẩn bị dữ liệu đầy đủ ở controller (ví dụ format số, gắn cờ trạng thái).
+## Demo
+![alt](url)
+
