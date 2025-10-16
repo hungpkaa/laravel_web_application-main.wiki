@@ -33,5 +33,10 @@ echo 'Tên: ' . $name . ', tuổi: ' . $age; // nối chuỗi với .
 var_dump($items);
 print_r($items);
 ```
-
+###Comment
+```
+// comment 1 dòng
+/* comment nhiều dòng */
+# cũng comment 1 dòng
+```
 
