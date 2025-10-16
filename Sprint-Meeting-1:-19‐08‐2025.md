@@ -21,3 +21,17 @@
 
 * Biến bắt đầu bằng dấu `$`, phân biệt hoa thường: `$name` $\neq$ `$Name`.
 * Kiểu: `int`, `float`, `string`, `bool`, `array`, `object`, `null`, `resource`.
+```<?php
+$age = 25; // int
+$name = "An"; // string
+$isActive = true; // boolean
+$items = ["apple", "banana"]; // array
+
+echo "Tên: $name, tuổi: $age"; // chuỗi nội suy
+echo 'Tên: ' . $name . ', tuổi: ' . $age; // nối chuỗi với .
+
+var_dump($items);
+print_r($items);
+```
+
+
