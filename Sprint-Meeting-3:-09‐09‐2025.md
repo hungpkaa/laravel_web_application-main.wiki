@@ -97,6 +97,7 @@ Khai báo route:
 ```
 Route::get('/products', [ProductController::class,'index']);
 Route::get('/products/{id}', [ProductController::class,'show']);
+
 ```
 ## Các điểm chính
 Gom nhóm logic theo resource (UserController, ProjectController..).
