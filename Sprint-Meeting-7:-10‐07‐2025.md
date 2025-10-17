@@ -17,3 +17,4 @@ Laravel hỗ trợ mạnh mẽ cho việc xây dựng RESTful API nhờ vào cá
 | **Resource & Resource Collection** | Dùng để **định dạng dữ liệu trả về**, đảm bảo thống nhất cấu trúc API.                                                                                   |
 | **Middleware**                | Dùng để bảo mật (ví dụ `auth:sanctum`), kiểm tra quyền truy cập, logging,...                                                                               |
 
+## 2. Code
