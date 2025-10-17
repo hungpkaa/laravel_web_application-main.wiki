@@ -39,8 +39,8 @@ Route::middleware('auth')->group(function () {
 require __DIR__ . '/auth.php';
 ```
 ### Demo
-![alt](url)
----
+<img width="1862" height="924" alt="Screenshot 2025-10-17 120844" src="https://github.com/user-attachments/assets/3354ff3c-ee77-4ac8-aa6d-418a09b79114" />
+
 # User story 6: Controller
 ---
 ## Controller là gì?
@@ -94,5 +94,7 @@ Tái sử dụng: @include, components cho các khối lặp.
 Phân trang: {{ $list->links() }} tạo sẵn HTML.
 Giảm logic: Chuẩn bị dữ liệu đầy đủ ở controller (ví dụ format số, gắn cờ trạng thái).
 ## Demo
-![alt](url)
+
+<img width="1508" height="815" alt="image" src="https://github.com/user-attachments/assets/42be769b-ea38-43a8-a28b-93847ac2d213" />
+
 
